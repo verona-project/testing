@@ -80,3 +80,30 @@ The library deliberately has no runtime registry. The runner therefore uses an
 explicit static list of test calls, while its macro generates the aggregation
 code at compile time. Named tests can also be used as typed function pointers
 through `testing:test-function` and `testing:execute`.
+
+## Dependencies and development
+
+The package version is declared in `verona.build`. Testing depends on Verona
+Base. Place its source checkout beside this repository as `base/`, providing
+`../base/src` to the build. Consumers need both packages on their module paths.
+
+This repository is pinned at `projects/testing` in
+[Verona](https://github.com/verona-project/verona). From the main Verona checkout,
+use the pinned Nix development environment to run the smoke suite and its
+library consumers:
+
+```sh
+make test-verona
+make test-bounded
+make test-foundation
+```
+
+The `tests/testing-client.vrn` file is also exercised by Verona's frontend suite.
+Public clones use HTTPS. To push Testing changes over SSH:
+
+```sh
+git remote set-url --push origin git@github.com:verona-project/testing.git
+```
+
+Commit and push changes here before updating Verona's submodule reference.
+Released under the Unlicense; see `LICENSE`.
