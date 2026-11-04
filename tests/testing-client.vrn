@@ -1,10 +1,10 @@
 (import testing)
 
 (testing:test equality
-  (testing:assert-equal 42 42))
+  (testing:assert-equal (cast i32 42) (cast i32 42)))
 
 (testing:test ordering
-  (testing:assert-greater-than 43 42))
+  (testing:assert-greater-than (cast i32 43) (cast i32 42)))
 
 (testing:runner main
   (equality)

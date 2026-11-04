@@ -29,18 +29,18 @@
     (testing:assert-equal number 42)))
 
 (testing:test comparisons
-  (testing:assert-not-equal 42 43)
-  (testing:assert-less-than 41 42)
-  (testing:assert-less-or-equal 42 42)
-  (testing:assert-greater-than 43 42)
-  (testing:assert-greater-or-equal 43 43))
+  (testing:assert-not-equal (cast i32 42) 43)
+  (testing:assert-less-than (cast i32 41) 42)
+  (testing:assert-less-or-equal (cast i32 42) 42)
+  (testing:assert-greater-than (cast i32 43) 42)
+  (testing:assert-greater-or-equal (cast i32 43) 43))
 
 (testing:test scoped-fixture
   (testing:with-fixture (value i32 (make-fixture-value) release-fixture-value)
     (testing:assert-equal value 42)))
 
 (testing:test callback-test
-  (testing:assert-equal 42 42))
+  (testing:assert-equal (cast i32 42) 42))
 
 (testing:test verifies-fixture-teardown
   (testing:assert-equal fixture-released true))
