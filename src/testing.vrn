@@ -64,10 +64,10 @@
   (field value failed))
 
 (base:function assert-equal (for (a) ((base:equality a))) ((actual a) (expected a)) result
-  (check (= actual expected)))
+  (check (== actual expected)))
 
 (base:function assert-not-equal (for (a) ((base:equality a))) ((actual a) (expected a)) result
-  (match (= actual expected) (true (fail)) (false (pass))))
+  (match (== actual expected) (true (fail)) (false (pass))))
 
 (base:function assert-less-than (for (a) ((base:ordering a))) ((left a) (right a)) result
   (check (< left right)))
